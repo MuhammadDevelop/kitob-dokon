@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #7A111D;
+  --brand-primary-dark: #4A0810;
+  --brand-accent: #D4AF37;
+  --brand-accent-light: #F5E096;
+  --brand-surface: #FDFBF7;
+}
+
+[data-theme="royal-emerald"] {
+  --brand-primary: #0F4C3A;
+  --brand-primary-dark: #072B20;
+  --brand-accent: #D4AF37;
+  --brand-accent-light: #F5E096;
+}
+
+[data-theme="midnight-gold"] {
+  --brand-primary: #18223D;
+  --brand-primary-dark: #0B1120;
+  --brand-accent: #E2B857;
+  --brand-accent-light: #FBE7A3;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--brand-surface);
+  color: #1E1B18;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Dark Mode Palette */
+html.dark body {
+  background-color: #100C0D;
+  color: #F5EFE6;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #1A1416 !important;
+  color: #F5EFE6;
+}
+
+html.dark .bg-\[\#FDFBF7\],
+html.dark .bg-\[\#FAF7F2\],
+html.dark .bg-\[\#FAF6EE\] {
+  background-color: #140F11 !important;
+  color: #F5EFE6;
+}
+
+html.dark .bg-\[\#F7F3EB\],
+html.dark .bg-\[\#F6F0E6\],
+html.dark .bg-\[\#F7F2E9\],
+html.dark .bg-\[\#F3ECE0\] {
+  background-color: #241B1E !important;
+  color: #EFE5D8;
+}
+
+html.dark .bg-\[\#FDF4F4\] {
+  background-color: #2D1419 !important;
+}
+
+html.dark .border-\[\#EDE4D3\],
+html.dark .border-\[\#E5DAC6\],
+html.dark .border-\[\#DFD2BC\],
+html.dark .border-\[\#E7DCC8\],
+html.dark .border-\[\#E4D6BE\],
+html.dark .border-\[\#F2EADE\] {
+  border-color: #32262A !important;
+}
+
+html.dark .divide-\[\#F2EADE\] > :not(:last-child) {
+  border-color: #32262A !important;
+}
+
+html.dark .text-\[\#1E1B18\],
+html.dark .text-\[\#2D241E\],
+html.dark .text-\[\#3A3028\],
+html.dark .text-\[\#4E4035\] {
+  color: #F3ECE2 !important;
+}
+
+html.dark .text-\[\#5C4D42\],
+html.dark .text-\[\#6D5D4E\],
+html.dark .text-\[\#7D6C5B\],
+html.dark .text-\[\#8C7355\],
+html.dark .text-\[\#9A8B7A\] {
+  color: #B8A99A !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #22191C !important;
+  color: #F5EFE6 !important;
+  border-color: #3B2D32 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8D7E72 !important;
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.gold-shimmer {
+  background: linear-gradient(135deg, #B38728 0%, #FBF5B7 45%, #D4AF37 70%, #AA771C 100%);
+}
+
+/* Hide scrollbar for clean horizontal pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
