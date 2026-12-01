@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Package } from 'lucide-react';
-import { api, formatSum } from '../lib/api';
+import { api, formatSum, mediaUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import { getStatusLabel } from '../i18n/translations';
 import { Navbar } from '../components/Navbar';
@@ -83,7 +83,7 @@ export default function OrdersPage() {
                   {order.items.map((item) => (
                     <div key={item.id} className="flex items-center gap-3 text-sm">
                       <img
-                        src={item.cover_snapshot || '/uploads/covers/otkan-kunlar.svg'}
+                        src={mediaUrl(item.cover_snapshot)}
                         alt={item.title_snapshot}
                         className="w-11 h-14 object-cover rounded-lg border border-[#E5DAC6]"
                       />

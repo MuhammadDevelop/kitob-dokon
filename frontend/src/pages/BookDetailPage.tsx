@@ -13,7 +13,7 @@ import {
   Plus,
   Minus,
 } from 'lucide-react';
-import { api, formatSum, getDiscountPct } from '../lib/api';
+import { api, formatSum, getDiscountPct, mediaUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import { Navbar } from '../components/Navbar';
 import { BookCard } from '../components/BookCard';
@@ -117,7 +117,7 @@ export default function BookDetailPage() {
           <div className="lg:col-span-4 flex justify-center">
             <div className="relative w-full max-w-xs aspect-[3/4] rounded-2xl overflow-hidden border border-[#E5DAC6] shadow-xl bg-[#F7F2E9]">
               <img
-                src={book.cover_url || '/uploads/covers/otkan-kunlar.svg'}
+                src={mediaUrl(book.cover_url)}
                 alt={title}
                 className="w-full h-full object-cover"
               />

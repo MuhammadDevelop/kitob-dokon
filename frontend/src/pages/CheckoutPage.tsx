@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Truck, Store, CreditCard, Banknote, Smartphone, Loader2 } from 'lucide-react';
-import { api, formatPhoneDisplay, formatSum } from '../lib/api';
+import { api, formatPhoneDisplay, formatSum, mediaUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
@@ -243,7 +243,7 @@ export default function CheckoutPage() {
                 {checkoutItems.map((item) => (
                   <div key={item.book_id} className="flex items-center gap-3 text-sm">
                     <img
-                      src={item.cover_url || '/uploads/covers/otkan-kunlar.svg'}
+                      src={mediaUrl(item.cover_url)}
                       alt=""
                       className="w-12 h-16 object-cover rounded-lg border border-[#E5DAC6]"
                     />

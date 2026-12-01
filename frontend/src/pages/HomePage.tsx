@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Sparkles, BookOpen, ShieldCheck, Truck, Award } from 'lucide-react';
-import { api } from '../lib/api';
+import { api, mediaUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import { Navbar } from '../components/Navbar';
 import { HeroCarousel } from '../components/HeroCarousel';
@@ -220,7 +220,7 @@ export default function HomePage() {
         {settings?.aboutTextUz && (
           <section className="rounded-3xl bg-white border border-[#EDE4D3] p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
             <img
-              src={settings.logoUrl || '/ladonis-logo.jpg'}
+              src={mediaUrl(settings.logoUrl, '/ladonis-logo.jpg')}
               alt={settings.siteName}
               className="w-40 h-24 object-cover rounded-2xl border-2 border-[#D4AF37] shadow-md shrink-0"
             />

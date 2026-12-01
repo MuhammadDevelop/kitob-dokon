@@ -200,7 +200,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
       const token = await signAuthToken({ id: user.id, phone: user.phone, role: user.role });
       setAuthCookie(reply, token);
 
-      return reply.send({ user, isNewUser });
+      return reply.send({ user, isNewUser, token });
     },
   );
 

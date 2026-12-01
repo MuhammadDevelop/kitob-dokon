@@ -2,12 +2,44 @@ import axios from 'axios';
 import type { Lang } from '../types';
 
 const apiOrigin = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const AUTH_TOKEN_KEY = 'ladonis_auth_token';
 
 export const api = axios.create({
   baseURL: apiOrigin ? `${apiOrigin}/api` : '/api',
   withCredentials: true,
   timeout: 15000,
 });
+
+api.interceptors.request.use((cfg) => {
+  if (apiOrigin) {
+    const token = localStorage.getItem(AUTH_TOKEN_KEY);
+    if (token && !cfg.headers.Authorization) {
+      cfg.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return cfg;
+});
+
+export function setAuthToken(token: string | null): void {
+  if (!apiOrigin) return;
+  if (token) {
+    localStorage.setItem(AUTH_TOKEN_KEY, token);
+  } else {
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+  }
+}
+
+export function mediaUrl(url?: string | null, fallback = '/uploads/covers/otkan-kunlar.svg'): string {
+  const raw = (url || '').trim() || fallback;
+  if (!raw) return '';
+  if (/^(https?:)?\/\//i.test(raw) || raw.startsWith('data:') || raw.startsWith('blob:')) {
+    return raw;
+  }
+  if (raw.startsWith('/uploads/') && apiOrigin) {
+    return `${apiOrigin}${raw}`;
+  }
+  return raw;
+}
 
 export function formatSum(amount: number, lang: Lang): string {
   const formatted = Math.round(amount).toLocaleString('ru-RU');

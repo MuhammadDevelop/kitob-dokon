@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { mediaUrl } from '../lib/api';
 import type { Banner } from '../types';
 
 export function HeroCarousel({ banners }: { banners: Banner[] }) {
@@ -62,7 +63,7 @@ export function HeroCarousel({ banners }: { banners: Banner[] }) {
           {active.image_url && (
             <div className="hidden md:flex md:col-span-5 justify-end">
               <div className="w-72 h-44 rounded-2xl overflow-hidden border-2 border-[#D4AF37] shadow-2xl bg-[#2B0409]">
-                <img src={active.image_url} alt={title} className="w-full h-full object-cover" />
+                <img src={mediaUrl(active.image_url, '')} alt={title} className="w-full h-full object-cover" />
               </div>
             </div>
           )}

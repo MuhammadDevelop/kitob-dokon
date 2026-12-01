@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { api } from '../lib/api';
+import { api, setAuthToken } from '../lib/api';
 import { translations, type TranslationKey } from '../i18n/translations';
 import type { Banner, Book, CartItem, Category, Lang, SiteSettings, User } from '../types';
 
@@ -163,6 +163,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async () => {
     await api.post('/auth/logout').catch(() => {});
+    setAuthToken(null);
     setUser(null);
     setServerCart([]);
     setServerWishIds([]);

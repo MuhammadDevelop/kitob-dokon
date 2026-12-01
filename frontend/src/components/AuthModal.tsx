@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { X, Send, CheckCircle2, KeyRound, Loader2, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { api } from '../lib/api';
+import { api, mediaUrl, setAuthToken } from '../lib/api';
 
 export function AuthModal() {
   const { authOpen, setAuthOpen, t, lang, setUser, siteData } = useApp();
@@ -76,6 +76,7 @@ export function AuthModal() {
         payload.name = name.trim();
       }
       const { data } = await api.post('/auth/verify-otp', payload);
+      if (data.token) setAuthToken(data.token);
       setUser(data.user);
       setAuthOpen(false);
       setCode('');
@@ -105,7 +106,7 @@ export function AuthModal() {
           </button>
           <div className="flex items-center gap-3">
             <img
-              src={settings?.logoUrl || '/ladonis-logo.jpg'}
+              src={mediaUrl(settings?.logoUrl, '/ladonis-logo.jpg')}
               alt="Logo"
               className="w-16 h-10 object-cover rounded-lg border border-[#D4AF37]"
             />

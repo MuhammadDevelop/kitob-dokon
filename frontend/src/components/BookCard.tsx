@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Star, Plus, Minus, Store } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { formatSum, getDiscountPct } from '../lib/api';
+import { formatSum, getDiscountPct, mediaUrl } from '../lib/api';
 import type { Book } from '../types';
 
 export function BookCard({ book }: { book: Book }) {
@@ -20,7 +20,7 @@ export function BookCard({ book }: { book: Book }) {
       <div className="relative aspect-[3/4] bg-[#F7F2E9] overflow-hidden">
         <Link to={`/book/${book.id}`} className="block w-full h-full">
           <img
-            src={book.cover_url || '/uploads/covers/otkan-kunlar.svg'}
+            src={mediaUrl(book.cover_url)}
             alt={title}
             loading="lazy"
             decoding="async"

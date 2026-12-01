@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { mediaUrl } from '../lib/api';
 
 export function Footer() {
   const { lang, t, siteData } = useApp();
@@ -16,7 +17,7 @@ export function Footer() {
         <div className="md:col-span-5 space-y-4">
           <div className="flex items-center gap-3">
             <img
-              src={s?.logoUrl || '/ladonis-logo.jpg'}
+              src={mediaUrl(s?.logoUrl, '/ladonis-logo.jpg')}
               alt={s?.siteName || 'LADONIS'}
               className="w-24 h-12 object-cover rounded-xl border border-[#D4AF37]"
             />

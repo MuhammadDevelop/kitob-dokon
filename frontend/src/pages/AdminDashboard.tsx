@@ -24,7 +24,7 @@ import {
   MapPin,
   X,
 } from 'lucide-react';
-import { api, formatPhoneDisplay, formatSum, uploadImage } from '../lib/api';
+import { api, formatPhoneDisplay, formatSum, mediaUrl, uploadImage } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import { getStatusLabel } from '../i18n/translations';
 import { Navbar } from '../components/Navbar';
@@ -514,7 +514,7 @@ export default function AdminDashboard() {
                           {o.items.map((it) => (
                             <div key={it.id} className="flex items-center gap-3 text-sm bg-[#FDFBF7] p-2.5 rounded-xl border border-[#F2EADE]">
                               <img
-                                src={it.cover_snapshot || '/uploads/covers/otkan-kunlar.svg'}
+                                src={mediaUrl(it.cover_snapshot)}
                                 alt=""
                                 className="w-10 h-13 object-cover rounded-lg border"
                               />
@@ -583,7 +583,7 @@ export default function AdminDashboard() {
                   {(booksData?.items || []).map((b) => (
                     <div key={b.id} className="bg-white rounded-2xl border border-[#EDE4D3] p-4 flex gap-3.5 shadow-xs">
                       <img
-                        src={b.cover_url || '/uploads/covers/otkan-kunlar.svg'}
+                        src={mediaUrl(b.cover_url)}
                         alt=""
                         className="w-18 h-24 object-cover rounded-xl border border-[#E5DAC6] shrink-0"
                       />
@@ -797,7 +797,7 @@ export default function AdminDashboard() {
                           <div className="text-xs text-white/80 truncate">{lang === 'uz' ? b.subtitle_uz : b.subtitle_ru}</div>
                         </div>
                         {b.image_url && (
-                          <img src={b.image_url} alt="" className="w-20 h-14 object-cover rounded-lg border border-[#D4AF37] shrink-0" />
+                          <img src={mediaUrl(b.image_url, '')} alt="" className="w-20 h-14 object-cover rounded-lg border border-[#D4AF37] shrink-0" />
                         )}
                       </div>
                       <div className="px-4 py-2.5 flex items-center justify-between bg-[#FDFBF7] text-xs">
@@ -871,7 +871,7 @@ export default function AdminDashboard() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-2xl bg-[#FDFBF7] border border-[#E5DAC6] flex items-center gap-4">
                       <img
-                        src={settingsForm.logoUrl}
+                        src={mediaUrl(settingsForm.logoUrl, '/ladonis-logo.jpg')}
                         alt="Logo"
                         className="w-28 h-16 object-cover rounded-xl border-2 border-[#D4AF37] bg-[#2B0409] shrink-0"
                       />
@@ -1278,7 +1278,7 @@ export default function AdminDashboard() {
 
               <div className="flex items-center gap-4 p-3 rounded-2xl bg-[#FDFBF7] border border-[#E5DAC6]">
                 {bookForm.coverUrl && (
-                  <img src={bookForm.coverUrl} alt="" className="w-12 h-16 object-cover rounded-lg border" />
+                  <img src={mediaUrl(bookForm.coverUrl, '')} alt="" className="w-12 h-16 object-cover rounded-lg border" />
                 )}
                 <div className="flex-1 space-y-1">
                   <label className="block text-xs font-bold text-[#6D5D4E]">Kitob rasmi (muqova)</label>

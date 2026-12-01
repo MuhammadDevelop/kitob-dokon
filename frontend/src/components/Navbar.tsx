@@ -15,6 +15,7 @@ import {
   Moon,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { mediaUrl } from '../lib/api';
 
 export function Navbar({ searchQuery, onSearch }: { searchQuery?: string; onSearch?: (q: string) => void }) {
   const { lang, setLang, darkMode, toggleDarkMode, t, user, siteData, wishlistIds, cartCount, setAuthOpen, setCartOpen } =
@@ -25,7 +26,7 @@ export function Navbar({ searchQuery, onSearch }: { searchQuery?: string; onSear
 
   const settings = siteData?.settings;
   const siteName = settings?.siteName || 'LADONIS';
-  const logoUrl = settings?.logoUrl || '/ladonis-logo.jpg';
+  const logoUrl = mediaUrl(settings?.logoUrl, '/ladonis-logo.jpg');
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

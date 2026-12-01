@@ -14,7 +14,7 @@ import {
   Store,
   Palette,
 } from 'lucide-react';
-import { api, formatSum, uploadImage } from '../lib/api';
+import { api, formatSum, mediaUrl, uploadImage } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import { getStatusLabel } from '../i18n/translations';
 import { Navbar } from '../components/Navbar';
@@ -309,7 +309,7 @@ export default function SellerDashboard() {
                     <td className="p-3.5">
                       <div className="flex items-center gap-3">
                         <img
-                          src={b.cover_url || '/uploads/covers/otkan-kunlar.svg'}
+                          src={mediaUrl(b.cover_url)}
                           alt=""
                           className="w-10 h-14 object-cover rounded-lg border border-[#E5DAC6]"
                         />
@@ -357,7 +357,7 @@ export default function SellerDashboard() {
               >
                 <div className="flex items-center gap-3">
                   <img
-                    src={item.cover_snapshot || '/uploads/covers/otkan-kunlar.svg'}
+                    src={mediaUrl(item.cover_snapshot)}
                     alt=""
                     className="w-12 h-16 object-cover rounded-lg border border-[#E5DAC6]"
                   />

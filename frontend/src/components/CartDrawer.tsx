@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { X, ShoppingBag, Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { formatSum } from '../lib/api';
+import { formatSum, mediaUrl } from '../lib/api';
 
 export function CartDrawer() {
   const { cartOpen, setCartOpen, cart, cartTotal, updateCartQty, removeFromCart, lang, t, user, setAuthOpen } =
@@ -64,7 +64,7 @@ export function CartDrawer() {
                   className="flex gap-3 p-3 rounded-2xl border border-[#EDE4D3] bg-[#FDFBF7]"
                 >
                   <img
-                    src={item.cover_url || '/uploads/covers/otkan-kunlar.svg'}
+                    src={mediaUrl(item.cover_url)}
                     alt={title}
                     className="w-16 h-22 object-cover rounded-xl shrink-0 border border-[#E4D6BE]"
                   />
