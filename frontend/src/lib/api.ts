@@ -7,7 +7,7 @@ const AUTH_TOKEN_KEY = 'ladonis_auth_token';
 export const api = axios.create({
   baseURL: apiOrigin ? `${apiOrigin}/api` : '/api',
   withCredentials: true,
-  timeout: 15000,
+  timeout: 60000,
 });
 
 api.interceptors.request.use((cfg) => {

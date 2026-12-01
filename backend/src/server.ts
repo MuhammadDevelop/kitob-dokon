@@ -31,6 +31,7 @@ async function bootstrap() {
 
   const allowedOrigins = new Set([
     ...config.frontendUrls,
+    'https://kitob-dokon-frontend.vercel.app',
     'http://localhost:5173',
     'http://127.0.0.1:5173',
   ]);
@@ -39,7 +40,9 @@ async function bootstrap() {
     origin: (origin, cb) => {
       if (!origin) return cb(null, true);
       const clean = origin.replace(/\/+$/, '');
-      if (allowedOrigins.has(clean)) return cb(null, true);
+      if (allowedOrigins.has(clean) || /^https:\/\/kitob-dokon[a-z0-9-]*\.vercel\.app$/i.test(clean)) {
+        return cb(null, true);
+      }
       return cb(new Error('Not allowed by CORS'), false);
     },
     credentials: true,
